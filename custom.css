@@ -1,0 +1,237 @@
+:root{
+    --base-clr:#11121a;
+    --line-clr:#42434a;
+    --hover-clr:#222533;
+    --text-clr:#e6e6ef;
+    --accent-clr:#5e63ff;
+    --secondary-text-clr:#b0b3c1;
+}
+*{
+    margin:0;
+    padding:0;
+}
+html{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.5rem;
+}
+body{
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color:var(--base-clr);
+    color:var(--text-clr);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    
+}
+#sidebar {
+    box-sizing: border-box;
+    height: 100vh;
+    width: 220px;
+    padding: 5px 1em;
+    background-color: var(--base-clr);
+    border-right: 1px solid var(--line-clr);
+    transition: 300ms ease-in-out;
+    overflow: hidden;
+    text-wrap: nowrap;
+}
+
+nav {
+  position: sticky;
+  top: 0;   /* required for working */
+  align-self: start;
+}
+#sidebar.close{
+   padding: 5px;
+    width: 60px;
+}
+
+/* When sidebar is collapsed */
+#sidebar.close a span,
+#sidebar.close .dropdown span,
+#sidebar.close .submenu,
+#sidebar.close .dropdown .arrow {
+    display: none;
+}
+
+#sidebar ul{
+list-style: none;
+}
+#sidebar > ul > li:first-child{
+    display:flex;
+    margin-bottom: 16px;
+    justify-content: flex-end;
+}
+#sidebar ul span .logo{
+   font-weight: 1000;
+}
+#sidebar ul li.active a{
+    color:var(--accent-clr)
+}
+#sidebar ul li.active svg{
+        fill:var(--accent-clr);
+}
+#sidebar a, #sidebar .dropdown, #sidebar .logo{
+    border-radius:.5em;
+    padding:.85em; 
+    text-decoration: none;
+    color: var(--text-clr);
+    display:flex;
+    align-items: center;
+    gap:1em;
+}
+.dropdown{
+    width:100%;
+    text-align:left;
+    background: none;
+    border:none;
+    font:inherit;
+    cursor:pointer;
+}
+main{
+    padding: min(30px, 7%);
+}
+main p{
+    color:var(--secondary-text-clr);
+    margin-top:5px;
+    margin-bottom:15px;
+
+}
+.container{
+    border:1px solid var(--line-clr);
+    border-radius: 1em;
+    margin-bottom: 20px;
+    padding:min(3em, 15%);
+}
+   h1 h3 p{ margin-top: 1em;
+}
+#sidebar {
+    flex-shrink: 0;
+    fill:var(--text-clr);
+}
+#sidebar a span, #sidebar .dropdown span{
+    flex-grow: 1; /*this will move downward arrow away*/
+}
+
+#sidebar a:hover,
+#sidebar .dropdown:hover {
+    background-color: var(--hover-clr);
+}
+
+#sidebar .submenu{
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: 300ms ease-in-out;
+    >div{
+        overflow: hidden;
+    }
+}
+#sidebar .submenu.show{
+    grid-template-rows: 1fr;
+}
+/* the arrow is not turning up due to path issue
+the arrow SVG isn’t rotating because transform is applied to the <svg> but the viewBox path makes it look the same.
+.arrow {
+  transition: transform 0.3s ease; /* smooth rotation */
+
+
+.arrow.rotate {
+    transition: transform 0.3s ease;
+  transform: rotate(180deg); /* rotates the arrow down/up*/
+}
+#sidebar .submenu a{
+    padding-left: 2em;
+}
+.togle-btn{
+    margin-left: auto;
+    padding: 1em; 
+    border: none;
+    border-radius: .5em;
+    background: none;
+    cursor: pointer;
+    svg{
+        transition: rotate 150ms ease;
+    }
+}
+.togle-btn:hover{
+    background-color: var(--hover-clr);
+}
+
+.togle-btn {
+  transition: transform 0.3s ease;
+}
+
+.togle-btn.rotate {
+  transform: rotate(180deg); /* or any angle you want */
+}
+
+
+@media  (max-width: 900px){
+    body{
+        grid-template-columns: 1fr;
+    }
+    .container{
+        border: none;
+        padding: 0;
+    }
+    #sidebar{
+        height: 60px;
+        width: 100%;
+        border-right: none;
+        border-top:1px soid var(--line-clr);
+        position: fixed;
+        top:unset;
+        bottom: 0;
+        >ul{
+            pdding: 0;
+            display:grid;
+            grid-auto-columns: 60px;
+            grid-auto-flow: column;
+            align-items: center;
+            overflow-x: scroll;
+        }
+        ul li{
+            height: 100%;
+        }
+        ul a, ul .dropdown{
+            width: 60px;
+            height: 60px;
+            padding: 0;
+            border-radius: 0;
+            justify-content: center;
+        }
+
+         ul li span, ul li:first-child,
+         .dropdown svg:last-child{
+        display: none;
+        }
+
+        ul li .submenu.show{
+            position: fixed;
+            bottom: 60px;
+            left: 0;
+            box-sizing: border-box;
+            height: 60px;
+            width: 100%;
+            background-color: var(--hover-clr);
+            border-top: 1px solid var(--line-clr);
+            display: flex;
+            justify-content: center;
+
+            > div{
+                overflow-x: auto;
+            }
+            li{
+                display: inline-flex;
+            }
+            a{
+                box-sizing: border-box;
+                padding: 1em;
+                width: auto;
+                justify-content: center;
+            }
+        }
+
+    }
+
+}
+    
